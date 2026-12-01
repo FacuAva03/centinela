@@ -1,0 +1,17 @@
+{
+  "name": "Centinela",
+  "short_name": "Centinela",
+  "description": "Navaja suiza de OSINT y ciberseguridad para el celu.",
+  "lang": "es-AR",
+  "start_url": "./#buscar",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0707",
+  "theme_color": "#0e0707",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
