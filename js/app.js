@@ -1,32 +1,34 @@
 // Enrutador: secciones (barra de abajo) → herramientas (pestañas de arriba).
 // Cada herramienta es un módulo que exporta montar(contenedor).
 import { $, $$, copiar, esc, urlWorker, aviso } from './util.js';
-import * as usuario from './mod-usuario.js';
-import * as nombre from './mod-nombre.js';
-import * as variantes from './mod-variantes.js';
-import * as imagen from './mod-imagen.js';
-import * as conexion from './mod-conexion.js';
+import * as dorks from './mod-dorks.js';
+import * as github from './mod-github.js';
+import * as mail from './mod-mail.js';
+import * as telefono from './mod-telefono.js';
 import * as dominio from './mod-dominio.js';
 import * as ip from './mod-ip.js';
-import * as filtraciones from './mod-filtraciones.js';
-import * as phishing from './mod-phishing.js';
 import * as links from './mod-links.js';
-import * as herramientas from './mod-herramientas.js';
-import * as hack from './mod-hack.js';
+import * as ssl from './mod-ssl.js';
+import * as wayback from './mod-wayback.js';
+import * as bin from './mod-bin.js';
+import * as mac from './mod-mac.js';
+import * as cbu from './mod-cbu.js';
+import * as imagen from './mod-imagen.js';
+import * as qr from './mod-qr.js';
 
 const SECCIONES = {
-  buscar: { titulo: 'reconocimiento', herramientas: [['usuario', 'Usuario', usuario], ['variantes', 'Variantes', variantes], ['nombre', 'Nombre', nombre]] },
-  imagen: { titulo: 'imágenes', herramientas: [['foto', 'Foto', imagen]] },
-  red: { titulo: 'redes', herramientas: [['conexion', 'Mi conexión', conexion], ['dominio', 'Dominio', dominio], ['ip', 'IP', ip]] },
-  defensa: { titulo: 'defensa', herramientas: [['links', 'Links', links], ['filtraciones', 'Filtraciones', filtraciones], ['phishing', 'Mail falso', phishing]] },
-  kit: { titulo: 'kit', herramientas: [['herramientas', 'Herramientas', herramientas], ['hack4u', 'Hack4u', hack]] },
+  persona: { titulo: 'persona', herramientas: [['dorks', 'Nombre', dorks], ['github', 'GitHub', github], ['mail', 'Mail', mail], ['telefono', 'Teléfono', telefono]] },
+  web: { titulo: 'web', herramientas: [['dominio', 'Dominio', dominio], ['ip', 'IP', ip], ['link', 'Link', links], ['ssl', 'SSL', ssl], ['wayback', 'Historial', wayback]] },
+  datos: { titulo: 'datos', herramientas: [['bin', 'Tarjeta', bin], ['mac', 'MAC', mac], ['cbu', 'CBU/CUIT', cbu]] },
+  foto: { titulo: 'foto', herramientas: [['foto', 'Foto', imagen]] },
+  qr: { titulo: 'qr', herramientas: [['qr', 'Escáner', qr]] },
 };
 
 function ajustes(vista) {
   vista.innerHTML = `
     <section class="tarjeta">
       <h2>Worker</h2>
-      <p class="ayuda">URL de tu Cloudflare Worker (la búsqueda por usuario, expandir links y las cabeceras de una web pasan por ahí). Sin esto, esas tres herramientas no andan; el resto sí.</p>
+      <p class="ayuda">URL de tu Cloudflare Worker. Solo lo usan dos cosas: expandir links acortados (Web → Link) y leer las cabeceras de una web (Web → Dominio). Todo lo demás anda sin él.</p>
       <input id="aj-worker" type="url" placeholder="https://centinela.tu-usuario.workers.dev" value="${esc(urlWorker())}" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="botones">
         <button id="aj-guardar">Guardar</button>
@@ -36,7 +38,7 @@ function ajustes(vista) {
     </section>
     <section class="tarjeta">
       <h2>Privacidad</h2>
-      <p class="ayuda">Centinela no tiene cuentas ni base de datos: nada de lo que buscás se guarda en ningún servidor propio. Las consultas van directo a cada servicio (Google DNS, RDAP, Have I Been Pwned, XposedOrNot, Shodan InternetDB, ipwho.is, Cert Spotter) o a tu Worker.</p>
+      <p class="ayuda">Centinela no tiene cuentas ni base de datos: nada de lo que investigás se guarda en ningún servidor propio. Las consultas van directo a cada servicio público (GitHub, Gravatar, XposedOrNot, Google DNS, RDAP, Shodan InternetDB, ipwho.is, Cert Spotter, archive.org, binlist) o a tu Worker.</p>
       <p class="ayuda">Usala con lo tuyo o con permiso. Juntar datos de otra persona para molestarla es delito y no es para lo que está hecha.</p>
     </section>`;
   $('#aj-guardar').onclick = () => {
@@ -53,7 +55,7 @@ function ajustes(vista) {
     try {
       const r = await fetch(base + '/salud');
       const d = await r.json();
-      res.innerHTML = d.ok ? `<div class="alerta verde">Anda. ${esc(d.sitios)} sitios cargados para buscar usuarios.</div>` : '<div class="alerta roja">Respondió, pero algo falla.</div>';
+      res.innerHTML = d.ok ? '<div class="alerta verde">Anda. El Worker responde bien.</div>' : '<div class="alerta roja">Respondió, pero algo falla.</div>';
     } catch {
       res.innerHTML = '<div class="alerta roja">No responde. Revisá la URL y que el Worker permita este origen.</div>';
     }
@@ -73,7 +75,7 @@ function mostrar() {
     return;
   }
   const seccion = SECCIONES[sec];
-  if (!seccion) { location.replace('#buscar'); return; }
+  if (!seccion) { location.replace('#persona'); return; }
   const lista = seccion.herramientas;
   const actual = lista.find(([id]) => id === herr) || lista[0];
   $('#titulo').textContent = seccion.titulo;
@@ -96,7 +98,7 @@ document.addEventListener('click', e => {
 });
 
 window.addEventListener('hashchange', mostrar);
-if (!location.hash) history.replaceState(null, '', '#buscar');
+if (!location.hash) history.replaceState(null, '', '#persona');
 mostrar();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
