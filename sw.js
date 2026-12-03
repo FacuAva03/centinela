@@ -1,12 +1,12 @@
 // Service worker: la app abre sin conexión. Archivos propios "red primero" (cada publicación
 // llega al toque); las consultas a APIs externas y al Worker NUNCA se cachean.
-const CACHE = 'centinela-v3';
+const CACHE = 'centinela-v5';
 const ARCHIVOS = [
   './', './index.html', './styles.css', './config.js', './manifest.webmanifest',
-  './js/app.js', './js/util.js', './js/exif.js', './js/md5.js',
-  './js/mod-usuario.js', './js/mod-nombre.js', './js/mod-variantes.js', './js/mod-imagen.js', './js/mod-conexion.js',
-  './js/mod-dominio.js', './js/mod-ip.js', './js/mod-filtraciones.js', './js/mod-phishing.js',
-  './js/mod-links.js', './js/mod-herramientas.js', './js/mod-hack.js',
+  './js/app.js', './js/util.js', './js/exif.js', './js/md5.js', './js/jsqr.js',
+  './js/mod-dorks.js', './js/mod-github.js', './js/mod-mail.js', './js/mod-telefono.js',
+  './js/mod-dominio.js', './js/mod-ip.js', './js/mod-links.js', './js/mod-ssl.js', './js/mod-wayback.js',
+  './js/mod-bin.js', './js/mod-mac.js', './js/mod-cbu.js', './js/mod-imagen.js', './js/mod-qr.js',
   './icons/icon-192.png', './icons/apple-touch-icon.png',
 ];
 
