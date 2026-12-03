@@ -1,6 +1,7 @@
 // Enrutador: secciones (barra de abajo) → herramientas (pestañas de arriba).
 // Cada herramienta es un módulo que exporta montar(contenedor).
 import { $, $$, copiar, esc, urlWorker, aviso } from './util.js';
+import * as usuario from './mod-usuario.js';
 import * as dorks from './mod-dorks.js';
 import * as github from './mod-github.js';
 import * as mail from './mod-mail.js';
@@ -17,7 +18,7 @@ import * as imagen from './mod-imagen.js';
 import * as qr from './mod-qr.js';
 
 const SECCIONES = {
-  persona: { titulo: 'persona', herramientas: [['dorks', 'Nombre', dorks], ['github', 'GitHub', github], ['mail', 'Mail', mail], ['telefono', 'Teléfono', telefono]] },
+  persona: { titulo: 'persona', herramientas: [['usuario', 'Usuario', usuario], ['dorks', 'Nombre', dorks], ['github', 'GitHub', github], ['mail', 'Mail', mail], ['telefono', 'Teléfono', telefono]] },
   web: { titulo: 'web', herramientas: [['dominio', 'Dominio', dominio], ['ip', 'IP', ip], ['link', 'Link', links], ['ssl', 'SSL', ssl], ['wayback', 'Historial', wayback]] },
   datos: { titulo: 'datos', herramientas: [['bin', 'Tarjeta', bin], ['mac', 'MAC', mac], ['cbu', 'CBU/CUIT', cbu]] },
   foto: { titulo: 'foto', herramientas: [['foto', 'Foto', imagen]] },
